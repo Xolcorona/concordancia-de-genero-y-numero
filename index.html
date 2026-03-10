@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConcuerdaYa — Español</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:    #3a86d4;
+  --blue-d:  #2266b0;
+  --teal:    #2ec4b6;
+  --yellow:  #ffca3a;
+  --yellow-d:#e6a800;
+  --coral:   #ff595e;
+  --green:   #28b463;
+  --green-l: #d4efdf;
+  --red-l:   #fadbd8;
+  --white:   #ffffff;
+  --ink:     #1a2340;
+  --ink-m:   #3d4f6e;
+  --ink-l:   #7a8ba8;
+  --shadow:  0 4px 24px rgba(30,60,120,.10);
+  --shadow-s:0 2px 10px rgba(30,60,120,.08);
+  --radius:  16px;
+  --radius-s:10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+body {
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(145deg,#dff0fc 0%,#f0faf6 50%,#fef9ec 100%);
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:0 1rem 4rem;
+  color:var(--ink);
+  position:relative;overflow-x:hidden;
+}
+body::before,body::after{content:'';position:fixed;border-radius:50%;pointer-events:none;z-index:0}
+body::before{width:500px;height:500px;background:radial-gradient(circle,rgba(46,196,182,.18) 0%,transparent 70%);top:-120px;right:-150px}
+body::after{width:400px;height:400px;background:radial-gradient(circle,rgba(255,202,58,.15) 0%,transparent 70%);bottom:60px;left:-100px}
+
+/* ── HEADER ── */
+.app-header{width:100%;max-width:700px;padding:1.4rem 0 0.7rem;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;gap:1rem}
+.logo{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;color:var(--blue);letter-spacing:-0.5px;flex-shrink:0}
+.logo span{color:var(--teal)}
+.progress-wrap{display:none;flex-direction:column;align-items:flex-start;gap:3px;flex-shrink:0}
+.progress-label{font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-l)}
+.progress-track{width:140px;height:10px;background:rgba(58,134,212,.15);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.progress-count{font-size:.7rem;font-weight:800;color:var(--blue)}
+.score-badge{display:none;background:var(--white);border-radius:99px;padding:.3rem .9rem;box-shadow:var(--shadow-s);font-weight:800;font-size:.82rem;color:var(--blue-d);gap:4px;align-items:center}
+.score-badge .star{color:var(--yellow)}
+
+/* ── SCREENS ── */
+.screen{display:none;width:100%;max-width:700px;position:relative;z-index:1;animation:fadeUp .4s ease both}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CARD ── */
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:2.2rem 2.4rem;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--blue),var(--yellow))}
+
+/* ── WELCOME ── */
+.hero-emoji{font-size:3.8rem;text-align:center;display:block;margin-bottom:.5rem;animation:bounce 1.8s infinite ease-in-out}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#screen-welcome h1{font-family:'Baloo 2',cursive;font-size:1.9rem;font-weight:800;text-align:center;color:var(--blue-d);margin-bottom:.3rem}
+#screen-welcome .tagline{text-align:center;color:var(--ink-m);font-size:.95rem;margin-bottom:1.6rem}
+.instructions-box{background:linear-gradient(135deg,#f0faf9,#edf5ff);border-radius:var(--radius-s);padding:1.1rem 1.3rem;margin-bottom:1.6rem;border-left:4px solid var(--teal)}
+.instructions-box h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);font-weight:800;margin-bottom:.6rem}
+.instructions-box ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.instructions-box li{display:flex;align-items:flex-start;gap:.5rem;font-size:.88rem;color:var(--ink-m);line-height:1.4}
+.instructions-box li .ic{font-size:.95rem;flex-shrink:0;margin-top:1px}
+.name-group{margin-bottom:1.3rem}
+.name-group label{display:block;font-weight:800;font-size:.88rem;color:var(--ink);margin-bottom:.4rem}
+.name-group input{width:100%;padding:.8rem 1rem;border:2.5px solid #d4e4f7;border-radius:var(--radius-s);font-family:'Nunito',sans-serif;font-size:1rem;font-weight:600;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;background:#fafdff}
+.name-group input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(58,134,212,.15)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.8rem 1.8rem;border-radius:99px;border:none;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:800;cursor:pointer;transition:all .18s}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;box-shadow:0 4px 16px rgba(58,134,212,.35);width:100%}
+.btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 22px rgba(58,134,212,.42)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--ink-l);border:2px solid #d4e4f7;font-size:.82rem;padding:.45rem 1.1rem}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ── GAME SCREEN ── */
+.q-meta-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;gap:.5rem;flex-wrap:wrap}
+.q-number{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-l)}
+.q-topic-badge{display:inline-block;background:linear-gradient(135deg,#e8f4fd,#d0f0ec);color:var(--blue-d);border-radius:99px;font-size:.65rem;font-weight:800;padding:.18rem .65rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+
+/* ── SENTENCE ── */
+.sentence-display{font-size:clamp(1.05rem,3vw,1.28rem);font-weight:600;line-height:2.1;color:var(--ink);margin-bottom:1rem;min-height:3em}
+.b-span{display:inline-block;min-width:72px;border-bottom:3px solid var(--blue);color:var(--blue);font-weight:800;font-style:italic;text-align:center;padding:0 4px;transition:color .2s,border-color .2s}
+
+/* ── BLANK INPUTS SECTION ── */
+.blanks-section{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1rem}
+.blank-row{display:flex;align-items:center;gap:.6rem}
+.blank-lbl{font-size:.75rem;font-weight:800;color:var(--ink-l);white-space:nowrap;min-width:80px;flex-shrink:0}
+.blank-wrap{position:relative;flex:1}
+.answer-input{
+  width:100%;padding:.72rem 2.4rem .72rem .95rem;
+  border:2.5px solid #d4e4f7;border-radius:var(--radius-s);
+  font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;color:var(--ink);
+  outline:none;transition:border-color .25s,box-shadow .25s,background .25s;background:#fafdff;
+}
+.answer-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(58,134,212,.13)}
+.answer-input.correct{border-color:var(--green)!important;background:var(--green-l)!important;box-shadow:0 0 0 3px rgba(40,180,99,.15)!important}
+.answer-input.wrong{border-color:var(--coral)!important;background:var(--red-l)!important;box-shadow:0 0 0 3px rgba(255,89,94,.15)!important;animation:shake .35s ease}
+.answer-input.revealed{border-color:#f0a500!important;background:#fef9ec!important;color:#7a5a00!important}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.iicon{position:absolute;right:.7rem;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none;opacity:0;transition:opacity .2s}
+.answer-input.correct  ~ .iok   {opacity:1}
+.answer-input.wrong    ~ .ierr  {opacity:1}
+.answer-input.revealed ~ .ihint {opacity:1}
+
+/* ── CHECK ROW ── */
+.check-row{display:flex;gap:.6rem;align-items:center;margin-bottom:1rem}
+.btn-check{background:var(--yellow);color:var(--ink);border:none;border-radius:var(--radius-s);padding:.72rem 1.3rem;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:800;cursor:pointer;transition:all .18s;white-space:nowrap;box-shadow:0 3px 12px rgba(255,202,58,.35)}
+.btn-check:hover:not(:disabled){background:var(--yellow-d);transform:translateY(-1px)}
+.btn-check:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* ── ATTEMPTS DOTS ── */
+.attempts-row{display:flex;align-items:center;gap:.45rem;margin-bottom:.75rem;font-size:.75rem;color:var(--ink-l);font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:#d4e4f7;transition:background .2s;flex-shrink:0}
+.dot.used{background:var(--coral)}
+
+/* ── FEEDBACK ── */
+.feedback-box{border-radius:var(--radius-s);padding:.75rem 1rem;font-size:.87rem;font-weight:700;margin-bottom:.85rem;display:none;animation:fadeUp .3s ease;line-height:1.5}
+.feedback-box.show{display:block}
+.feedback-box.correct{background:var(--green-l);color:#1a7a44;border-left:4px solid var(--green)}
+.feedback-box.wrong  {background:var(--red-l);color:#a93030;border-left:4px solid var(--coral)}
+.feedback-box.reveal {background:#fef9ec;color:#7a5a00;border-left:4px solid var(--yellow)}
+
+/* ── GRAMMAR TIP ── */
+.grammar-tip{font-size:.77rem;color:var(--ink-l);font-style:italic;margin-bottom:1.1rem;line-height:1.5;display:flex;gap:.4rem;align-items:flex-start}
+
+/* ── NAV BUTTONS ── */
+.nav-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.btn-back{display:none;align-items:center;gap:.3rem;background:transparent;border:2px solid #d4e4f7;border-radius:99px;padding:.45rem 1rem;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:700;color:var(--ink-l);cursor:pointer;transition:all .18s;flex-shrink:0}
+.btn-back:hover{border-color:var(--blue);color:var(--blue)}
+.btn-back.visible{display:flex}
+.btn-next{display:none;flex:1;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;border:none;border-radius:99px;padding:.82rem 1.5rem;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:800;cursor:pointer;box-shadow:0 4px 16px rgba(46,196,182,.35);transition:all .18s;min-width:130px}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(46,196,182,.42)}
+.btn-next.show{display:block}
+
+/* ── RESULTS ── */
+#screen-results{text-align:center}
+.result-emoji{font-size:4.5rem;display:block;margin-bottom:.5rem;animation:pop .5s cubic-bezier(.36,2,.4,1) both}
+@keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+#screen-results h2{font-family:'Baloo 2',cursive;font-size:1.7rem;font-weight:800;color:var(--blue-d);margin-bottom:.3rem}
+.result-name{font-size:1rem;color:var(--ink-m);margin-bottom:.4rem}
+.verdict-msg{font-size:1.05rem;font-weight:700;margin-bottom:1.5rem;padding:.62rem 1.1rem;border-radius:var(--radius-s);display:inline-block}
+.verdict-msg.excellent{background:linear-gradient(135deg,#d4efdf,#d0f0ec);color:#1a7a44}
+.verdict-msg.good     {background:linear-gradient(135deg,#e8f4fd,#fef9ec);color:var(--blue-d)}
+.verdict-msg.practice {background:linear-gradient(135deg,#fadbd8,#fef9ec);color:#a93030}
+.score-ring-wrap{display:flex;justify-content:center;margin-bottom:1.5rem}
+.score-ring{position:relative;width:120px;height:120px}
+.score-ring svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#e4edf7;stroke-width:10}
+.ring-fill{fill:none;stroke-width:10;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1) .3s}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-score{font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:800;color:var(--blue-d);line-height:1}
+.ring-total{font-size:.7rem;font-weight:700;color:var(--ink-l)}
+.stats-row{display:flex;justify-content:center;gap:1rem;margin-bottom:1.7rem;flex-wrap:wrap}
+.stat-pill{background:#f0f6ff;border-radius:99px;padding:.38rem .85rem;font-size:.8rem;font-weight:700;color:var(--ink-m);display:flex;align-items:center;gap:.3rem}
+
+@media(max-width:520px){
+  .card{padding:1.6rem 1.2rem}
+  .check-row{flex-direction:column}
+  .btn-check{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="logo">Concuerda<span>Ya</span></div>
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="progress-label">Progreso</div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="progress-count" id="progress-count">0 / 10</div>
+  </div>
+  <div class="score-badge" id="score-badge">
+    <span class="star">★</span><span id="score-display">0</span>
+  </div>
+</header>
+
+<!-- ═══ WELCOME ═══ -->
+<div class="screen active" id="screen-welcome">
+  <div class="card">
+    <span class="hero-emoji">📝</span>
+    <h1>¡Bienvenido/a!</h1>
+    <p class="tagline">Practica la concordancia de género y número en español</p>
+    <div class="instructions-box">
+      <h3>📋 ¿Cómo se juega?</h3>
+      <ul>
+        <li><span class="ic">🔍</span> Lee la oración y completa los espacios en blanco con las formas correctas.</li>
+        <li><span class="ic">✏️</span> Si hay <strong>más de un espacio</strong>, cada uno tiene su propio campo de escritura numerado.</li>
+        <li><span class="ic">🟢</span> La casilla se pondrá <strong>verde</strong> si tu respuesta es correcta.</li>
+        <li><span class="ic">🔴</span> Se pondrá <strong>roja</strong> si hay un error — tienes <strong>3 intentos</strong> por pregunta.</li>
+        <li><span class="ic">´</span> <strong>Las tildes son obligatorias</strong>: «difícil» ≠ «dificil».</li>
+        <li><span class="ic">💡</span> Tras el 3.er intento se revela la respuesta automáticamente.</li>
+        <li><span class="ic">◀️</span> Puedes usar el botón <strong>Anterior</strong> para revisar preguntas anteriores.</li>
+        <li><span class="ic">📊</span> Hay <strong>10 preguntas</strong> aleatorias por ronda.</li>
+      </ul>
+    </div>
+    <div class="name-group">
+      <label for="player-name">👤 ¿Cómo te llamas?</label>
+      <input type="text" id="player-name" placeholder="Escribe tu nombre aquí..." maxlength="30" autocomplete="off"/>
+    </div>
+    <button class="btn btn-primary" onclick="startGame()">¡Empezar a practicar! 🚀</button>
+  </div>
+</div>
+
+<!-- ═══ GAME ═══ -->
+<div class="screen" id="screen-game">
+  <div class="card">
+    <div class="q-meta-row">
+      <div class="q-number" id="q-number">Pregunta 1 de 10</div>
+      <div class="q-topic-badge" id="q-topic">Presente</div>
+    </div>
+
+    <div class="sentence-display" id="sentence-display"></div>
+    <div class="grammar-tip"><span>💬</span><span id="grammar-tip-text"></span></div>
+
+    <div class="attempts-row">
+      <span>Intentos:</span>
+      <span class="dot" id="dot1"></span>
+      <span class="dot" id="dot2"></span>
+      <span class="dot" id="dot3"></span>
+    </div>
+
+    <div class="blanks-section" id="blanks-section"></div>
+
+    <div class="check-row">
+      <button class="btn-check" id="btn-check" onclick="checkAnswer()">Verificar ✔</button>
+    </div>
+
+    <div class="feedback-box" id="feedback-box"></div>
+
+    <div class="nav-row">
+      <button class="btn-back" id="btn-back" onclick="prevQuestion()">◀ Anterior</button>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">Siguiente →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ RESULTS ═══ -->
+<div class="screen" id="screen-results">
+  <div class="card">
+    <span class="result-emoji" id="result-emoji">🏆</span>
+    <h2 id="result-title">¡Bien hecho!</h2>
+    <p class="result-name" id="result-name"></p>
+    <div class="verdict-msg" id="verdict-msg"></div>
+    <div class="score-ring-wrap">
+      <div class="score-ring">
+        <svg viewBox="0 0 100 100" width="120" height="120">
+          <circle class="ring-bg" cx="50" cy="50" r="45"/>
+          <circle class="ring-fill" id="ring-fill" cx="50" cy="50" r="45" stroke="url(#ringGrad)"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2ec4b6"/>
+              <stop offset="100%" stop-color="#3a86d4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring-label">
+          <span class="ring-score" id="ring-score">0</span>
+          <span class="ring-total">de 10</span>
+        </div>
+      </div>
+    </div>
+    <div class="stats-row" id="stats-row"></div>
+    <button class="btn btn-primary" onclick="restartGame()">🔄 Jugar otra ronda</button>
+    <br><br>
+    <button class="btn btn-ghost" onclick="goHome()">Cambiar nombre</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   QUESTION BANK
+   sentence: usa __1__, __2__, etc. para los blancos
+   blanks: array de respuestas correctas en orden
+   blankLabels: (opcional) etiqueta descriptiva para cada casilla
+═══════════════════════════════════════════════════════ */
+const BANK = [
+  // ── PRESENTE – un solo espacio ──
+  { tense:"Presente", sentence:"El chico es muy __1__ (inteligente / inteligentes).", blanks:["inteligente"], tip:"Los adjetivos terminados en -e son invariables en género; concuerdan en número: singular porque «chico» es singular." },
+  { tense:"Presente", sentence:"Las casas son __1__ (blanco / blanca / blancos / blancas).", blanks:["blancas"], tip:"«Casas» → femenino plural → blancas." },
+  { tense:"Presente", sentence:"Los niños están __1__ (cansado / cansada / cansados / cansadas).", blanks:["cansados"], tip:"«Niños» → masculino plural → cansados." },
+  { tense:"Presente", sentence:"Mi hermana es __1__ (alto / alta / altos / altas).", blanks:["alta"], tip:"«Hermana» → femenino singular → alta." },
+  { tense:"Presente", sentence:"Esos perros son muy __1__ (juguetón / juguetona / juguetones / juguetonas).", blanks:["juguetones"], tip:"«Perros» → masculino plural → juguetones." },
+  { tense:"Presente", sentence:"La profesora es __1__ (simpático / simpática / simpáticos / simpáticas).", blanks:["simpática"], tip:"«Profesora» → femenino singular → simpática." },
+  { tense:"Presente", sentence:"Los libros son muy __1__ (interesante / interesantes).", blanks:["interesantes"], tip:"«Libros» → plural, adjetivo invariable en género → interesantes." },
+  { tense:"Presente", sentence:"Ella tiene una falda __1__ (rojo / roja / rojos / rojas).", blanks:["roja"], tip:"«Falda» → femenino singular → roja." },
+  { tense:"Presente", sentence:"Las flores son __1__ (hermoso / hermosa / hermosos / hermosas).", blanks:["hermosas"], tip:"«Flores» → femenino plural → hermosas." },
+  { tense:"Presente", sentence:"El edificio es muy __1__ (alto / alta / altos / altas).", blanks:["alto"], tip:"«Edificio» → masculino singular → alto." },
+  { tense:"Presente", sentence:"Mis amigos son __1__ (trabajador / trabajadora / trabajadores / trabajadoras).", blanks:["trabajadores"], tip:"Grupo mixto/masculino plural → trabajadores." },
+  { tense:"Presente", sentence:"La mesa está __1__ (sucio / sucia / sucios / sucias).", blanks:["sucia"], tip:"«Mesa» → femenino singular → sucia." },
+  { tense:"Presente", sentence:"Los zapatos son muy __1__ (caro / cara / caros / caras).", blanks:["caros"], tip:"«Zapatos» → masculino plural → caros." },
+  { tense:"Presente", sentence:"Esas chicas son __1__ (estudioso / estudiosa / estudiosos / estudiosas).", blanks:["estudiosas"], tip:"«Chicas» → femenino plural → estudiosas." },
+  { tense:"Presente", sentence:"El gato tiene unos ojos __1__ (verde / verdes).", blanks:["verdes"], tip:"«Ojos» → plural, adjetivo invariable en género → verdes." },
+  { tense:"Presente", sentence:"La camisa azul es muy __1__ (bonito / bonita / bonitos / bonitas).", blanks:["bonita"], tip:"«Camisa» → femenino singular → bonita." },
+  { tense:"Presente", sentence:"Los problemas son __1__ (difícil / difíciles).", blanks:["difíciles"], tip:"«Problemas» → plural → difíciles." },
+  // ── PRESENTE – dos espacios ──
+  {
+    tense:"Presente",
+    sentence:"El niño es __1__ y muy __2__ (alto/alta — inteligente/inteligentes).",
+    blanks:["alto","inteligente"],
+    blankLabels:["Espacio 1 (alto / alta)","Espacio 2 (inteligente / inteligentes)"],
+    tip:"«El niño» → masculino singular → alto. «Inteligente» es invariable en género → inteligente."
+  },
+  {
+    tense:"Presente",
+    sentence:"Las profesoras son __1__ y __2__ (simpático/simpática/simpáticos/simpáticas — trabajador/trabajadora/trabajadores/trabajadoras).",
+    blanks:["simpáticas","trabajadoras"],
+    blankLabels:["Espacio 1 (simpático/a/os/as)","Espacio 2 (trabajador/a/es/as)"],
+    tip:"«Profesoras» → femenino plural → simpáticas, trabajadoras."
+  },
+  {
+    tense:"Presente",
+    sentence:"Los gatos son __1__ y las perras son __2__ (negro/negra/negros/negras — blanco/blanca/blancos/blancas).",
+    blanks:["negros","blancas"],
+    blankLabels:["Espacio 1: los gatos (negro/a/os/as)","Espacio 2: las perras (blanco/a/os/as)"],
+    tip:"«Los gatos» → masculino plural → negros. «Las perras» → femenino plural → blancas."
+  },
+  {
+    tense:"Presente",
+    sentence:"Mi hermano es __1__ pero un poco __2__ (serio/seria — tímido/tímida).",
+    blanks:["serio","tímido"],
+    blankLabels:["Espacio 1 (serio / seria)","Espacio 2 (tímido / tímida)"],
+    tip:"«Hermano» → masculino singular → serio, tímido."
+  },
+  // ── PASADO – un solo espacio ──
+  { tense:"Pasado", sentence:"Ayer, la niña estaba __1__ (cansado / cansada / cansados / cansadas).", blanks:["cansada"], tip:"«Niña» → femenino singular → cansada." },
+  { tense:"Pasado", sentence:"Mi abuela era muy __1__ (amable / amables).", blanks:["amable"], tip:"«Abuela» → singular, adjetivo invariable en género → amable." },
+  { tense:"Pasado", sentence:"Las ventanas estaban __1__ (abierto / abierta / abiertos / abiertas).", blanks:["abiertas"], tip:"«Ventanas» → femenino plural → abiertas." },
+  { tense:"Pasado", sentence:"El examen fue muy __1__ (difícil / difíciles).", blanks:["difícil"], tip:"«Examen» → singular → difícil." },
+  { tense:"Pasado", sentence:"Ayer compramos unas manzanas __1__ (rojo / roja / rojos / rojas).", blanks:["rojas"], tip:"«Manzanas» → femenino plural → rojas." },
+  { tense:"Pasado", sentence:"Los jugadores estaban __1__ (emocionado / emocionada / emocionados / emocionadas).", blanks:["emocionados"], tip:"«Jugadores» → masculino plural → emocionados." },
+  { tense:"Pasado", sentence:"La película fue __1__ (aburrido / aburrida / aburridos / aburridas).", blanks:["aburrida"], tip:"«Película» → femenino singular → aburrida." },
+  { tense:"Pasado", sentence:"El verano pasado fue muy __1__ (caluroso / calurosa / calurosos / calurosas).", blanks:["caluroso"], tip:"«Verano» → masculino singular → caluroso." },
+  { tense:"Pasado", sentence:"Las habitaciones estaban __1__ (ordenado / ordenada / ordenados / ordenadas).", blanks:["ordenadas"], tip:"«Habitaciones» → femenino plural → ordenadas." },
+  { tense:"Pasado", sentence:"Mis tíos fueron muy __1__ (generoso / generosa / generosos / generosas).", blanks:["generosos"], tip:"«Tíos» (grupo mixto) → masculino plural → generosos." },
+  { tense:"Pasado", sentence:"Los gatos eran muy __1__ (curioso / curiosa / curiosos / curiosas).", blanks:["curiosos"], tip:"«Gatos» → masculino plural → curiosos." },
+  { tense:"Pasado", sentence:"La reunión fue __1__ (largo / larga / largos / largas).", blanks:["larga"], tip:"«Reunión» → femenino singular → larga." },
+  { tense:"Pasado", sentence:"El pastel estaba __1__ (delicioso / deliciosa / deliciosos / deliciosas).", blanks:["delicioso"], tip:"«Pastel» → masculino singular → delicioso." },
+  { tense:"Pasado", sentence:"Las calles estaban __1__ (vacío / vacía / vacíos / vacías).", blanks:["vacías"], tip:"«Calles» → femenino plural → vacías." },
+  // ── PASADO – dos espacios ──
+  {
+    tense:"Pasado",
+    sentence:"El abuelo era __1__ y muy __2__ (alto/alta — simpático/simpática).",
+    blanks:["alto","simpático"],
+    blankLabels:["Espacio 1 (alto / alta)","Espacio 2 (simpático / simpática)"],
+    tip:"«Abuelo» → masculino singular → alto, simpático."
+  },
+  {
+    tense:"Pasado",
+    sentence:"Las chicas estaban __1__ y también __2__ (emocionado/emocionada/emocionados/emocionadas — nervioso/nerviosa/nerviosos/nerviosas).",
+    blanks:["emocionadas","nerviosas"],
+    blankLabels:["Espacio 1 (emocionado/a/os/as)","Espacio 2 (nervioso/a/os/as)"],
+    tip:"«Las chicas» → femenino plural → emocionadas, nerviosas."
+  },
+  {
+    tense:"Pasado",
+    sentence:"El libro fue __1__ pero también muy __2__ (aburrido/aburrida — largo/larga).",
+    blanks:["aburrido","largo"],
+    blankLabels:["Espacio 1 (aburrido / aburrida)","Espacio 2 (largo / larga)"],
+    tip:"«Libro» → masculino singular → aburrido, largo."
+  },
+  {
+    tense:"Pasado",
+    sentence:"Los estudiantes eran __1__ y sus profesoras eran __2__ (aplicado/aplicada/aplicados/aplicadas — estricto/estricta/estrictos/estrictas).",
+    blanks:["aplicados","estrictas"],
+    blankLabels:["Espacio 1: estudiantes (aplicado/a/os/as)","Espacio 2: profesoras (estricto/a/os/as)"],
+    tip:"«Estudiantes» (masc./mixto pl.) → aplicados. «Profesoras» → femenino plural → estrictas."
+  },
+];
+
+/* ═══ STATE ═══ */
+let playerName = '';
+let questions  = [];
+let qIndex     = 0;
+let score      = 0;
+let attempts   = 0;
+let answered   = false;
+let totalAttempts    = 0;
+let firstTryCorrect  = 0;
+let qStates = [];
+// Pool: tracks BANK indices not yet shown in current cycle
+let remainingPool = [];
+
+/* ═══ HELPERS ═══ */
+const $    = id => document.getElementById(id);
+const sh   = arr => [...arr].sort(() => Math.random() - .5);
+const norm = s  => s.trim().toLowerCase();
+
+/* Pick 10 without repeats — refills pool only when all have been seen */
+function pick10() {
+  if (remainingPool.length < 10) {
+    const inPool = new Set(remainingPool);
+    const missing = sh(BANK.map((_,i)=>i).filter(i=>!inPool.has(i)));
+    remainingPool = [...remainingPool, ...missing];
+  }
+  return remainingPool.splice(0, 10).map(i => BANK[i]);
+}
+
+/* ═══ SCREENS ═══ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = $(id);
+  el.classList.add('active');
+  el.style.animation='none'; void el.offsetWidth; el.style.animation='';
+}
+
+/* ═══ START ═══ */
+$('player-name').addEventListener('keydown', e => { if(e.key==='Enter') startGame(); });
+
+function startGame() {
+  playerName = $('player-name').value.trim() || 'Estudiante';
+  questions  = pick10();
+  qIndex     = 0; score = 0; totalAttempts = 0; firstTryCorrect = 0;
+  qStates    = Array(10).fill(null).map(() => ({ answered:false, scoreGiven:false, attempts:0, userAnswers:[] }));
+  $('progress-wrap').style.display = 'flex';
+  $('score-badge').style.display   = 'flex';
+  showScreen('screen-game');
+  loadQuestion();
+}
+
+/* ═══ RENDER SENTENCE ═══ */
+function renderSentence(q) {
+  let s = q.sentence;
+  for (let i = 1; i <= q.blanks.length; i++) {
+    const label = q.blanks.length === 1 ? '_____' : `_${i}_`;
+    s = s.replace(`__${i}__`,
+      `<span class="b-span" id="bs-${i}">${label}</span>`);
+  }
+  return s;
+}
+
+/* ═══ LOAD QUESTION ═══ */
+function loadQuestion() {
+  const st = qStates[qIndex];
+  attempts = st.attempts;
+  answered = st.answered;
+
+  const q = questions[qIndex];
+
+  // HUD
+  $('progress-fill').style.width = (qIndex/10*100)+'%';
+  $('progress-count').textContent = qIndex+' / 10';
+  $('score-display').textContent  = score;
+  $('q-number').textContent       = `Pregunta ${qIndex+1} de 10`;
+  $('q-topic').textContent        = q.tense;
+
+  // Sentence
+  $('sentence-display').innerHTML = renderSentence(q);
+
+  // Tip
+  $('grammar-tip-text').textContent = q.tip;
+
+  // Dots
+  resetDots();
+  for(let i=1;i<=st.attempts;i++) markDot(i);
+
+  // Build input rows
+  buildInputs(q, st);
+
+  // Feedback
+  const fb = $('feedback-box');
+  if (answered) {
+    restoreAnsweredUI(q, st);
+  } else {
+    fb.className='feedback-box'; fb.textContent='';
+    $('btn-check').disabled = false;
+    $('btn-next').classList.remove('show');
+    setTimeout(()=>{ const f=$('blank-inp-1'); if(f) f.focus(); }, 80);
+  }
+
+  // Back button
+  qIndex > 0 ? $('btn-back').classList.add('visible') : $('btn-back').classList.remove('visible');
+}
+
+function buildInputs(q, st) {
+  const section = $('blanks-section');
+  section.innerHTML = '';
+  const n = q.blanks.length;
+  const labels = q.blankLabels || q.blanks.map((_,i)=>`Espacio ${i+1}`);
+
+  q.blanks.forEach((_, i) => {
+    const idx = i+1;
+    const row = document.createElement('div');
+    row.className = 'blank-row';
+
+    if (n > 1) {
+      const lbl = document.createElement('div');
+      lbl.className = 'blank-lbl';
+      lbl.textContent = `${idx}.`;
+      row.appendChild(lbl);
+    }
+
+    const wrap = document.createElement('div');
+    wrap.className = 'blank-wrap';
+
+    const inp = document.createElement('input');
+    inp.type='text'; inp.className='answer-input'; inp.id=`blank-inp-${idx}`;
+    inp.placeholder = n===1 ? 'Escribe la forma correcta...' : labels[i];
+    inp.autocomplete='off'; inp.autocorrect='off'; inp.autocapitalize='off'; inp.spellcheck=false;
+    inp.addEventListener('keydown', e=>{ if(e.key==='Enter') checkAnswer(); });
+
+    const iOk   = Object.assign(document.createElement('span'),{className:'iicon iok',  textContent:'✅'});
+    const iErr  = Object.assign(document.createElement('span'),{className:'iicon ierr', textContent:'❌'});
+    const iHint = Object.assign(document.createElement('span'),{className:'iicon ihint',textContent:'💡'});
+
+    wrap.append(inp, iOk, iErr, iHint);
+    row.appendChild(wrap);
+    section.appendChild(row);
+  });
+}
+
+function restoreAnsweredUI(q, st) {
+  const fb = $('feedback-box');
+  q.blanks.forEach((correct, i) => {
+    const idx = i+1;
+    const inp = $(`blank-inp-${idx}`);
+    const bs  = $(`bs-${idx}`);
+    if (!inp) return;
+    inp.value    = correct;
+    inp.disabled = true;
+    if (st.scoreGiven) {
+      inp.className = 'answer-input correct';
+      if(bs){bs.style.color='var(--green)';bs.style.borderBottomColor='var(--green)';}
+    } else {
+      inp.className = 'answer-input revealed';
+      if(bs){bs.style.color='#f0a500';bs.style.borderBottomColor='#f0a500';}
+    }
+  });
+  fb.className = st.scoreGiven ? 'feedback-box correct show' : 'feedback-box reveal show';
+  fb.innerHTML  = st.scoreGiven
+    ? `✅ ¡Correcto! Respuesta: <strong>${q.blanks.join(' / ')}</strong>.`
+    : `💡 Respuesta correcta: <strong>${q.blanks.join(' / ')}</strong>.`;
+  $('btn-check').disabled = true;
+  $('btn-next').classList.add('show');
+}
+
+/* ═══ DOTS ═══ */
+function resetDots(){ ['dot1','dot2','dot3'].forEach(id=>{ const d=$(id); if(d) d.className='dot'; }); }
+function markDot(n) { const d=$('dot'+n); if(d) d.className='dot used'; }
+
+/* ═══ CHECK ═══ */
+function checkAnswer() {
+  if(answered) return;
+  const q  = questions[qIndex];
+  const st = qStates[qIndex];
+  const fb = $('feedback-box');
+
+  const vals = q.blanks.map((_,i)=>{ const inp=$(`blank-inp-${i+1}`); return inp?inp.value:''; });
+  const firstEmpty = vals.findIndex(v=>!v.trim());
+  if(firstEmpty!==-1){ $(`blank-inp-${firstEmpty+1}`).focus(); return; }
+
+  attempts++; totalAttempts++; st.attempts=attempts;
+  markDot(attempts);
+
+  // Blanks already locked green from prior attempts count as correct without re-checking
+  const results = q.blanks.map((correct,i)=>{
+    const inp = $(`blank-inp-${i+1}`);
+    if(inp && inp.disabled && inp.classList.contains('correct')) return true;
+    return norm(vals[i])===norm(correct);
+  });
+  const allOk = results.every(Boolean);
+
+  if(allOk){
+    answered=true; st.answered=true; st.scoreGiven=true;
+    if(attempts===1) firstTryCorrect++;
+    score++; $('score-display').textContent=score;
+
+    q.blanks.forEach((_,i)=>{
+      const inp=$(`blank-inp-${i+1}`); const bs=$(`bs-${i+1}`);
+      inp.className='answer-input correct'; inp.disabled=true;
+      if(bs){bs.style.color='var(--green)';bs.style.borderBottomColor='var(--green)';}
+    });
+    fb.className='feedback-box correct show';
+    fb.innerHTML=`✅ ¡Correcto, ${playerName.split(' ')[0]}! Respuesta: <strong>${q.blanks.join(' / ')}</strong>.`;
+    $('btn-check').disabled=true;
+    $('btn-next').classList.add('show');
+
+  } else {
+    // Mark each blank individually: green if correct, red+shake if wrong
+    q.blanks.forEach((correct, i) => {
+      const inp = $(`blank-inp-${i+1}`);
+      const bs  = $(`bs-${i+1}`);
+      if (results[i]) {
+        // This blank is correct — lock it in green permanently
+        inp.className = 'answer-input correct';
+        inp.disabled  = true;
+        if(bs){bs.style.color='var(--green)';bs.style.borderBottomColor='var(--green)';}
+      } else {
+        // This blank is wrong — shake red
+        inp.className = 'answer-input wrong';
+        void inp.offsetWidth;
+        inp.className = 'answer-input wrong';
+      }
+    });
+
+    if(attempts>=3){
+      answered=true; st.answered=true; st.scoreGiven=false;
+      q.blanks.forEach((correct,i)=>{
+        const inp=$(`blank-inp-${i+1}`); const bs=$(`bs-${i+1}`);
+        // Only reveal blanks that were still wrong (not already locked green)
+        if(!results[i]){
+          inp.value=correct; inp.className='answer-input revealed'; inp.disabled=true;
+          if(bs){bs.style.color='#f0a500';bs.style.borderBottomColor='#f0a500';}
+        }
+      });
+      fb.className='feedback-box reveal show';
+      fb.innerHTML=`💡 La respuesta correcta es: <strong>${q.blanks.join(' / ')}</strong>. ¡Sigue practicando!`;
+      $('btn-check').disabled=true;
+      $('btn-next').classList.add('show');
+    } else {
+      const errCount = results.filter(r=>!r).length;
+      fb.className='feedback-box wrong show';
+      fb.innerHTML=`❌ ${errCount===1?'Un espacio incorrecto.':'Hay '+errCount+' espacios incorrectos.'} Te quedan <strong>${3-attempts}</strong> intento${3-attempts===1?'':'s'}.`;
+      setTimeout(()=>{
+        q.blanks.forEach((_,i)=>{
+          const inp=$(`blank-inp-${i+1}`);
+          // Only clear and reset blanks that are still wrong (not locked green)
+          if(!inp.disabled){ inp.className='answer-input'; inp.value=''; }
+        });
+        const f=$('blank-inp-1'); if(f) f.focus();
+      }, 500);
+    }
+  }
+}
+
+/* ═══ NAVIGATION ═══ */
+function nextQuestion(){
+  qIndex++;
+  if(qIndex>=10) showResults();
+  else loadQuestion();
+}
+
+function prevQuestion(){
+  if(qIndex<=0) return;
+  qIndex--;
+  // Recalculate live score from saved states
+  score = qStates.filter(s=>s&&s.scoreGiven).length;
+  $('score-display').textContent=score;
+  loadQuestion();
+}
+
+/* ═══ RESULTS ═══ */
+function showResults(){
+  $('progress-fill').style.width='100%';
+  $('progress-count').textContent='10 / 10';
+  // Final score from saved states
+  score = qStates.filter(s=>s&&s.scoreGiven).length;
+  showScreen('screen-results');
+
+  let emoji,title,verdictText,verdictClass;
+  if(score===10){     emoji='🏆';title='¡Felicitaciones!'; verdictText='🌟 ¡Excelente, '+playerName.split(' ')[0]+'! Obtuviste 10/10.';  verdictClass='excellent';}
+  else if(score===9){ emoji='⭐';title='¡Muy bien!';       verdictText='👏 Buen trabajo, '+playerName.split(' ')[0]+'! Obtuviste 9/10.';   verdictClass='good';}
+  else{               emoji='📚';title='Sigue adelante';   verdictText='💪 Necesitas practicar más, '+playerName.split(' ')[0]+'. ¡Tú puedes!'; verdictClass='practice';}
+
+  $('result-emoji').textContent=emoji;
+  $('result-title').textContent=title;
+  $('result-name').textContent='¡Hola, '+playerName+'!';
+  const v=$('verdict-msg'); v.textContent=verdictText; v.className='verdict-msg '+verdictClass;
+
+  $('ring-score').textContent=score;
+  const circ=2*Math.PI*45;
+  setTimeout(()=>{
+    $('ring-fill').style.strokeDashoffset = circ-(score/10)*circ;
+    $('ring-fill').style.stroke = score===10?'#28b463':score>=8?'#3a86d4':'#ff595e';
+  },100);
+
+  const acc=totalAttempts>0?Math.round(score/totalAttempts*100):0;
+  $('stats-row').innerHTML=`
+    <div class="stat-pill">✅ Correctas: <strong>${score}/10</strong></div>
+    <div class="stat-pill">🎯 A primera: <strong>${firstTryCorrect}</strong></div>
+    <div class="stat-pill">📊 Precisión: <strong>${acc}%</strong></div>`;
+}
+
+/* ═══ RESTART / HOME ═══ */
+function restartGame(){
+  questions=pick10();
+  qIndex=0; score=0; totalAttempts=0; firstTryCorrect=0;
+  qStates=Array(10).fill(null).map(()=>({answered:false,scoreGiven:false,attempts:0}));
+  $('score-display').textContent=0;
+  $('ring-fill').style.strokeDashoffset=283;
+  showScreen('screen-game');
+  loadQuestion();
+}
+function goHome(){
+  $('progress-wrap').style.display='none';
+  $('score-badge').style.display='none';
+  $('ring-fill').style.strokeDashoffset=283;
+  showScreen('screen-welcome');
+}
+</script>
+</body>
+</html>
